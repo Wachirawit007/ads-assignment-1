@@ -72,13 +72,12 @@ def get_student_params(student_id: str) -> dict[str, int]:
 
 def snippet_complexities() -> dict[str, str]:
     """Return a dict mapping 'snippet_1'..'snippet_5' to their tight Big-O class."""
-    # TODO (Commit 2): Replace each empty string with the tightest Big-O class
     return {
-        "snippet_1": "",
-        "snippet_2": "",
-        "snippet_3": "",
-        "snippet_4": "",
-        "snippet_5": "",
+        "snippet_1": "O(n)",
+        "snippet_2": "O(log n)",
+        "snippet_3": "O(n log n)",
+        "snippet_4": "O(n^2)",
+        "snippet_5": "O(n^3)",
     }
 
 
@@ -90,37 +89,56 @@ def snippet_complexities() -> dict[str, str]:
 # inequalities mathematically for all integers n >= n0.
 
 
-def big_o_witness() -> tuple[float, int]:
-    """Return (c, n0) proving t_O(n) = a1*n^2 + b1*n + d1 is in O(n^2).
 
-    Requirements:
-      - c > 0 and n0 >= 0 (n0 is an integer)
-      - 0 <= t_O(n) <= c * n^2 for ALL integers n >= n0
-    """
-    # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_O(n)
-    return (0, 0)
+def big_o_witness() -> tuple[float, int]:
+    p = get_student_params(
+        json.loads(
+            (Path(__file__).resolve().parent / "student.json")
+            .read_text(encoding="utf-8")
+        )["student_id"]
+    )
+
+    c = p["a1"] + p["b1"] + p["d1"]
+    n0 = 1
+
+    return (float(c), n0)
 
 
 def big_omega_witness() -> tuple[float, int]:
-    """Return (c, n0) proving t_Omega(n) = a2*n^3 - b2*n^2 is in Omega(n^3).
+    p = get_student_params(
+        json.loads(
+            (Path(__file__).resolve().parent / "student.json")
+            .read_text(encoding="utf-8")
+        )["student_id"]
+    )
 
-    Requirements:
-      - c > 0 and n0 >= 0 (n0 is an integer)
-      - t_Omega(n) >= c * n^3 for ALL integers n >= n0
-    """
-    # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_Omega(n)
-    return (0, 0)
+    a = p["a2"]
+    b = p["b2"]
+
+    c = a / 2
+    n0 = (2 * b + a - 1) // a
+
+    return (float(c), n0)
 
 
 def big_theta_witness() -> tuple[float, float, int]:
-    """Return (c1, c2, n0) proving t_Theta(n) = a3*n^2 - b3*n + d3 is in Theta(n^2).
+    p = get_student_params(
+        json.loads(
+            (Path(__file__).resolve().parent / "student.json")
+            .read_text(encoding="utf-8")
+        )["student_id"]
+    )
 
-    Requirements:
-      - c1 > 0, c2 > 0, and n0 >= 0 (n0 is an integer)
-      - c2 * n^2 <= t_Theta(n) <= c1 * n^2 for ALL integers n >= n0
-    """
-    # TODO (Commit 2): Return a valid (c1, c2, n0) for YOUR personalized t_Theta(n)
-    return (0, 0, 0)
+    a = p["a3"]
+    b = p["b3"]
+    d = p["d3"]
+
+    c1 = a + b + d
+    c2 = a / 2
+    n0 = max(1, (2 * b + a - 1) // a)
+
+    return (float(c1), float(c2), n0)
+
 
 
 def _print_personalized_equations() -> None:
